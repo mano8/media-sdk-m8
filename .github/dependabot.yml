@@ -16,3 +16,13 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "deps"
+    # boto3 pins botocore to its own minor (boto3 1.44.x needs botocore
+    # >=1.44.x,<1.45), so a lone boto3 or botocore bump never resolves against
+    # the hashed constraints-all.txt and fails the `lock` job. Move the AWS SDK
+    # trio in one PR.
+    groups:
+      aws-sdk:
+        patterns:
+          - "boto3"
+          - "botocore"
+          - "s3transfer"
