@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.1] - unreleased
+## [1.0.1] - 2026-12-03
 
 Maintenance release. No public API change and no runtime-dependency change:
 `pyproject.toml` still declares `boto3>=1.36` and `pydantic>=2`, so the
