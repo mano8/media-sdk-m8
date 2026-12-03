@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-03
+
+Maintenance release. No public API change and no runtime-dependency change:
+the wheel still requires `boto3>=1.36` and `pydantic>=2`. Consumers keep their
+`>=1.0.0,<2.0.0` floor.
+
+### Changed
+
+- `constraints-all.txt`, from the Dependabot run that merging #38 triggered
+  just before `v1.0.1` was tagged:
+  - **boto3 / botocore `1.44.13` → `1.44.14`** (#40), the first grouped
+    `aws-sdk` update.
+  - Test tooling: pytest `9.1.1` → `9.2.0` (#43), pluggy `1.6.0` → `1.7.0`
+    (#41).
+- Not taken: python-dateutil `4.0.0` (#42). botocore caps it at
+  `python-dateutil<3.0.0`, so it cannot resolve; Dependabot now ignores the
+  4.x major.
+
 ## [1.0.1] - 2026-12-03
 
 Maintenance release. No public API change and no runtime-dependency change:
@@ -28,6 +46,8 @@ built wheel differs from `1.0.0` only in its version. Consumers keep their
   `actions/upload-artifact` `7.0.1` → `7.0.2` (#34),
   `pypa/gh-action-pypi-publish` `1.14.2` → `1.14.3` (#35),
   `codecov/codecov-action` `7.1.0` → `7.1.1` (#28).
+- Dependabot groups boto3, botocore and s3transfer into one `aws-sdk` update
+  (#38), so the three always move together.
 
 ## [1.0.0] - 2026-09-14
 
