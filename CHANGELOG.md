@@ -4,6 +4,31 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-03
+
+Maintenance release. No public API change and no runtime-dependency change:
+`pyproject.toml` still declares `boto3>=1.36` and `pydantic>=2`, so the
+built wheel differs from `1.0.0` only in its version. Consumers keep their
+`>=1.0.0,<2.0.0` floor.
+
+### Changed
+
+- `constraints-all.txt`, the hashed set CI installs and tests against:
+  - **boto3 / botocore `1.43.94` → `1.44.13`, s3transfer `0.19.2` →
+    `0.19.3`** (#32, #33). They move as one set: boto3 pins botocore to its
+    own minor (`botocore>=1.44.13,<1.45.0`), so boto3 `1.44.x` cannot
+    resolve against a `1.43.x` botocore.
+  - **urllib3 `2.7.0` → `2.8.0`** (#29): CVE-2026-97687, CVE-2026-97689.
+  - Dev tooling: ruff `0.16.7` → `0.16.9` (#31), coverage `7.16.1` →
+    `7.16.2` (#30).
+  - The Linux resolve drops `colorama`, which `bandit` requires only on
+    Windows. CI runs on Ubuntu only.
+- CI actions, SHA-pinned: `actions/setup-python` `7.0.0` → `7.1.0` (#37),
+  `actions/download-artifact` `8.0.1` → `8.0.2` (#36),
+  `actions/upload-artifact` `7.0.1` → `7.0.2` (#34),
+  `pypa/gh-action-pypi-publish` `1.14.2` → `1.14.3` (#35),
+  `codecov/codecov-action` `7.1.0` → `7.1.1` (#28).
+
 ## [1.0.0] - 2026-09-14
 
 Renumbered from the unreleased `0.8.0` heading dated 2026-09-05 (`T33-sdk-1-0-0`,
